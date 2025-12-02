@@ -11,10 +11,19 @@ function App() {
 
 function Board() {
   const [squares, setSquares] = useState(Array(9).fill(null))
+  const [xIsNext, setXIsNext] = useState(true)
   function handleClick(i:number){
     const newSquares = squares.slice();
-    newSquares[i] = 'X'
+    if (xIsNext) {
+        
+        newSquares[i] = 'X'
+    } else {
+
+        newSquares[i] = 'O'
+    }
+
     setSquares(newSquares)
+    setXIsNext(!xIsNext);
   }
     return (
         <div className='p-20 grid grid-rows-3 w-2xl'>
